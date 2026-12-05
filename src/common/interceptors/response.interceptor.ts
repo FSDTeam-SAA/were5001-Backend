@@ -18,6 +18,12 @@ export interface ApiResponse<T = any> {
     limit: number;
     totalPages: number;
   };
+  pagination?: {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+  };
   data: T;
   responseTime: string;
 }
@@ -38,7 +44,7 @@ export class ResponseInterceptor implements NestInterceptor {
         const responseTime = `${Date.now() - startTime}ms`;
         const statusCode = res.statusCode;
 
-        // Controller returned { message, data, meta? }
+        // Controller returned { message, data, meta?, pagination? }
         if (
           response &&
           typeof response === 'object' &&
@@ -49,6 +55,7 @@ export class ResponseInterceptor implements NestInterceptor {
             success: true,
             message: response.message ?? 'Request successful',
             ...(response.meta && { meta: response.meta }),
+            ...(response.pagination && { pagination: response.pagination }),
             data: response.data ?? null,
             responseTime,
           };

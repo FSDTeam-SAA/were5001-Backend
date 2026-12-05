@@ -14,6 +14,12 @@ export class Rs3Item {
   @Prop({ required: true, trim: true, maxlength: 256 })
   image: string;
 
+  @Prop({ required: false, type: Number, min: 0 })
+  price?: number;
+
+  @Prop({ required: false, trim: true, maxlength: 64 })
+  category?: string;
+
   @Prop({ required: true, type: Boolean, default: true })
   inStock: boolean;
 

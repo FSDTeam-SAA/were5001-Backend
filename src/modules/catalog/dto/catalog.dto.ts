@@ -26,6 +26,17 @@ export class CreateItemDto {
   @MaxLength(256)
   image?: string;
 
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  price?: number;
+
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  category?: string;
+
   @Type(() => Boolean)
   @IsBoolean()
   @IsOptional()
@@ -52,6 +63,17 @@ export class UpdateItemDto {
   @IsOptional()
   @MaxLength(256)
   image?: string;
+
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  price?: number;
+
+  @IsString()
+  @IsOptional()
+  @MaxLength(64)
+  category?: string;
 
   @Type(() => Boolean)
   @IsBoolean()

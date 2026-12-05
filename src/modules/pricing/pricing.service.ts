@@ -149,9 +149,10 @@ export class PricingService {
 
     let currency: ValuteDocument | null = null;
     if (valuteId) {
+      const escaped = valuteId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const query = valuteId.match(/^[0-9a-fA-F]{24}$/)
         ? { _id: valuteId }
-        : { real_id: valuteId };
+        : { real_id: new RegExp(`^${escaped}$`, 'i') };
       currency = await this.valuteModel.findOne(query);
     }
 
